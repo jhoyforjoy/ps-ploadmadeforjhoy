@@ -171,15 +171,15 @@ await writeFile("dist/payloads.json", JSON.stringify({
   payloads: payloads.sort((a, b) => a.name.localeCompare(b.name)),
 }, null, 2) + "\n");
 await writeFile("dist/index.html", `<!doctype html>
-<html lang="es">
+<html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PS5 Payloads (jhoy)</title>
 <style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 16px;line-height:1.5}code{background:#eee;padding:2px 6px;border-radius:4px;word-break:break-all}</style>
 </head>
 <body>
 <h1>PS5 Payloads (jhoy)</h1>
-<p>Fuente para PS5 Payload Manager. Se actualiza sola cada hora con la ultima release de cada payload.</p>
-<p>En Payload Manager: <strong>Settings &rarr; Manage Sources &rarr; Add Source</strong>:</p>
+<p>PS5 Payload Manager source. It updates itself every hour with the latest release of each payload.</p>
+<p>In Payload Manager: <strong>Settings &rarr; Manage Sources &rarr; Add Source</strong>:</p>
 <p><code>https://jhoyforjoy.github.io/ps-ploadmadeforjhoy/payloads.json</code></p>
 <p>${payloads.length} payloads &middot; <a href="payloads.json">payloads.json</a> &middot; <a href="icons.json">icons.json</a></p>
 </body></html>

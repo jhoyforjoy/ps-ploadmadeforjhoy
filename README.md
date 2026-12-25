@@ -1,28 +1,28 @@
 # PS5 Payloads (jhoy)
 
-Fuente personal para [PS5 Payload Manager](https://github.com/itsPLK/ps5-payload-manager).
+Personal source for [PS5 Payload Manager](https://github.com/itsPLK/ps5-payload-manager).
 
-## Uso
+## Usage
 
-En PS5 Payload Manager: **Settings -> Manage Sources -> Add Source**:
+In PS5 Payload Manager: **Settings → Manage Sources → Add Source**:
 
 ```
 https://jhoyforjoy.github.io/ps-ploadmadeforjhoy/payloads.json
 ```
 
-## Como funciona
+## How it works
 
-- El workflow `.github/workflows/build.yml` se ejecuta cada hora, en cada push a `main` y a mano desde la pestana Actions.
-- `scripts/build.mjs` lee `projects.json` y, para cada proyecto, mira **todas** sus releases de GitHub (estable, beta, alpha, nightly, experimental...) y coge **solo la mas reciente publicada**, sin importar el canal.
-- Cada payload tiene una unica entrada con `id` fijo y la version en `version`/`filename`, asi que Payload Manager lo detecta como actualizacion.
-- Los enlaces van directos a la release original de GitHub; aqui no se re-aloja ningun binario.
-- `icons.json` guarda los iconos en el formato del manager; se toma el icono del mirror de itsPLK si existe, si no una imagen del repo o el avatar del autor.
-- Solo se aceptan archivos `.elf` y `.bin` (el limite del parser de fuentes personalizadas del manager). Las releases que solo publican `.zip`, `.exfat`, `.ffpfsc`, etc. no se pueden incluir; si un proyecto cambia a uno de esos formatos, el build falla para avisar.
+- The `.github/workflows/build.yml` workflow runs hourly, on every push to `main`, and manually from the Actions tab.
+- `scripts/build.mjs` reads `projects.json` and, for each project, checks **all** of its GitHub releases (stable, beta, alpha, nightly, experimental...) and picks **only the most recently published one**, regardless of channel.
+- Each payload has a single entry with a stable `id` and the version in `version`/`filename`, so Payload Manager detects it as an update.
+- Links point directly to the original GitHub release; no binary is re-hosted here.
+- `icons.json` stores the icons in the manager's format: it uses itsPLK's mirror icon when available, otherwise an image from the repo or the owner avatar.
+- Only `.elf` and `.bin` files are accepted (the limit of the manager's custom-source parser). Releases that only publish `.zip`, `.exfat`, `.ffpfsc`, etc. cannot be included; if a project switches to one of those formats, the build fails as a warning.
 
-## Anadir o quitar payloads
+## Adding or removing payloads
 
-Edita `projects.json` (una entrada por payload, con `repo` y `asset`), haz commit y el workflow se ejecuta solo. `overrides` para iconos: campo `icon` con una URL de imagen.
+Edit `projects.json` (one entry per payload, with `repo` and `asset`), commit, and the workflow runs automatically. For icons: an optional `icon` field with an image URL.
 
-## Aviso
+## Disclaimer
 
-Es solo un indice de enlaces a releases de terceros. No esta afiliado a los autores ni a PS5 Payload Manager; todo pertenece a sus respectivos autores y se usa bajo tu responsabilidad.
+This is only an index of links to third-party releases. It is not affiliated with the payload authors or with PS5 Payload Manager; all content belongs to its respective authors and is used at your own risk.
