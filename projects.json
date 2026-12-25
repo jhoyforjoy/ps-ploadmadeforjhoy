@@ -1,0 +1,130 @@
+[
+  {
+    "id": "ps5-discord-ng",
+    "repo": "geodox/ps5-discord-ng",
+    "name": "ps5-discord-ng",
+    "asset": "ps5-discord-ng.elf",
+    "category": "Tool",
+    "description": "Native Discord enabler for Jailbroken PS5s"
+  },
+  {
+    "id": "zhithemes",
+    "repo": "itsRealZhi/ZhiThemes",
+    "name": "ZhiThemes",
+    "asset": "ZhiThemes.elf",
+    "category": "Customization",
+    "description": "REAL PS5 Themes"
+  },
+  {
+    "id": "nexhen",
+    "repo": "ItsJokerZz/nexHEN",
+    "name": "nexHEN",
+    "asset": "nexHEN-PS5.elf",
+    "category": "HEN",
+    "description": "A homebrew enabler for PS4 and PS5 with various features built from the ground up thanks to open source projects."
+  },
+  {
+    "id": "kstuff-ng-fastrace",
+    "repo": "eymenhuda/kstuff-ng-fastrace",
+    "name": "kstuff-ng-fastrace",
+    "asset": "kstuff-ng-fastrace.elf",
+    "category": "Payload",
+    "description": "Faster PS5 FPKG patch installs (~51s -> ~20s) on firmware 14.00-14.42. Fork of Fenix46/kstuff-ng-14.23 with event-driven alias-L2 races and optimized A53 reads."
+  },
+  {
+    "id": "elnino-autoloader",
+    "repo": "eymenhuda/elnino-autoloader",
+    "name": "ElNino Autoloader",
+    "asset": "*.elf",
+    "category": "Exploit",
+    "description": "Offline ElNino WebKit autoloader installer for PS5 14.00-14.42"
+  },
+  {
+    "id": "elkerninostuff",
+    "repo": "Fenix46/kstuff-ng-14.xx",
+    "name": "ElKerninoStuff (kstuff-ng 14.xx)",
+    "asset": "kstuff.elf",
+    "category": "Payload",
+    "description": "PS5 14.xx kstuff-ng (history from mja00/kstuff-ng feat/14.00-no-tf)"
+  },
+  {
+    "id": "shadowmountplus-1423",
+    "repo": "Fenix46/ShadowMountPlus-14.23",
+    "name": "ShadowMountPlus 14.23",
+    "asset": "shadowmountplus.elf",
+    "category": "Payload",
+    "description": "Standalone private ShadowMountPlus 1.7beta11 with PS5 14.23 ShellCore offsets and pmap support"
+  },
+  {
+    "id": "etahen-1100-1360",
+    "repo": "GronedWaffel/etahen-11.00-13.60",
+    "name": "etaHEN 11.00-13.60 (Unofficial)",
+    "asset": "etaHEN-*.elf",
+    "category": "HEN (Unofficial)",
+    "description": "Unofficial etaHEN 2.5B unified PS5 11.00-13.60 port: Toolbox, plugins and PS4/PS5 FPS. Original etaHEN by LightningMods and contributors."
+  },
+  {
+    "id": "ps5-account-tools",
+    "repo": "MangoScango/ps5-account-tools",
+    "name": "ps5-account-tools",
+    "asset": "ps5-account-tools-*.elf",
+    "category": "Tool",
+    "description": "Simple payload that opens a webserver on port 6769 to manage your local PS5 accounts (offline activation and fake PSN sign in)."
+  },
+  {
+    "id": "cheatrunner",
+    "repo": "notmaj0r/CheatRunner",
+    "name": "CheatRunner",
+    "asset": "CheatRunner.elf",
+    "category": "Cheats",
+    "description": "A web-based Cheats & Patches for PS5!"
+  },
+  {
+    "id": "prosperomgr",
+    "repo": "notmaj0r/ProsperoMgr",
+    "name": "ProsperoMgr",
+    "asset": "ProsperoMgr.elf",
+    "category": "Homebrew",
+    "description": "All-In-One manager for your PS5!"
+  },
+  {
+    "id": "onionhen",
+    "repo": "aydencharles/onionHEN",
+    "name": "onionHEN",
+    "asset": "OnionHEN.elf",
+    "category": "HEN",
+    "description": "Yet another toolbox for jailbroken PS5"
+  },
+  {
+    "id": "nanodns",
+    "repo": "drakmor/nanoDNS",
+    "name": "nanoDNS",
+    "asset": "nanodns.elf",
+    "category": "Network",
+    "description": "PlayStation DNS proxy server (PS5 build)"
+  },
+  {
+    "id": "vi-patch",
+    "repo": "ZiZc3/VI-Patch",
+    "name": "VI-Patch",
+    "asset": "vi-patch.elf",
+    "category": "Exploit",
+    "description": "VI patches for PS5"
+  },
+  {
+    "id": "kstuff-ng",
+    "repo": "EchoStretch/kstuff-ng",
+    "name": "kstuff-ng",
+    "asset": "kstuff.elf",
+    "category": "Payload",
+    "description": "FPKG support, FSELF loading and integrated rest-mode handling for PS5 1.00 to 13.60."
+  },
+  {
+    "id": "ps5upload",
+    "repo": "phantomptr/ps5upload",
+    "name": "ps5upload",
+    "asset": "ps5upload-*.elf",
+    "category": "PC Tool",
+    "description": "Send games, apps and homebrew to a jailbroken PS5, and manage the console from your computer, phone or browser."
+  }
+]
