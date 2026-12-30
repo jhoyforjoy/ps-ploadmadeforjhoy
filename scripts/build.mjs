@@ -108,6 +108,7 @@ async function iconKey(repo, project) {
 
 const projects = JSON.parse(await readFile("projects.json", "utf8"));
 const payloads = [];
+const skipped = [];
 const seenIds = new Set();
 
 for (const p of projects) {
@@ -117,9 +118,16 @@ for (const p of projects) {
   seenIds.add(id);
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo ?? "")) throw new Error(`invalid repo: ${JSON.stringify(repo)}`);
 
-  const releases = (await gh(`/repos/${repo}/releases?per_page=100`) ?? [])
-    .filter(r => !r.draft && r.published_at);
-  if (!releases.length) throw new Error(`${repo}: no published releases`);
+  const rawReleases = await gh(`/repos/${repo}/releases?per_page=100`);
+  const releases = (rawReleases ?? []).filter(r => !r.draft && r.published_at);
+  if (!releases.length) {
+    // An upstream repo can be deleted, renamed or left without releases. Keep
+    // the source alive with the other projects and report it in the log.
+    const reason = rawReleases === null ? "repository not found" : "no published releases";
+    console.warn(`${repo}: ${reason} - skipped`);
+    skipped.push({ id, repo, reason });
+    continue;
+  }
   // Latest = most recently published release, regardless of channel (stable/beta/alpha/...).
   releases.sort((a, b) => new Date(b.published_at) - new Date(a.published_at));
   const rel = releases[0];
@@ -155,9 +163,13 @@ for (const p of projects) {
   console.log(`${repo} ${version} [${label}] -> ${payload.filename} (${asset.name}, ${(asset.size / 1048576).toFixed(1)} MB)`);
 }
 
-// Never publish an empty or partial-looking source because of an upstream hiccup.
-if (payloads.length !== projects.length) {
-  throw new Error(`only ${payloads.length}/${projects.length} projects built`);
+// Never publish an empty source, and account for every project as built or skipped.
+if (!payloads.length) throw new Error("no payloads found");
+if (payloads.length + skipped.length !== projects.length) {
+  throw new Error(`only ${payloads.length} built and ${skipped.length} skipped of ${projects.length} projects`);
+}
+if (skipped.length) {
+  console.warn(`Skipped (${skipped.length}): ` + skipped.map(s => `${s.repo} (${s.reason})`).join(", "));
 }
 
 await rm("dist", { recursive: true, force: true });
@@ -184,4 +196,4 @@ await writeFile("dist/index.html", `<!doctype html>
 <p>${payloads.length} payloads &middot; <a href="payloads.json">payloads.json</a> &middot; <a href="icons.json">icons.json</a></p>
 </body></html>
 `);
-console.log(`${payloads.length} payloads, ${Object.keys(icons).length} icons`);
+console.log(`${payloads.length} payloads, ${skipped.length} skipped, ${Object.keys(icons).length} icons`);

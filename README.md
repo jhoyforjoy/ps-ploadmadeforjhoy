@@ -17,6 +17,7 @@ https://jhoyforjoy.github.io/ps-ploadmadeforjhoy/payloads.json
 - Each payload has a single entry with a stable `id` and the version in `version`/`filename`, so Payload Manager detects it as an update.
 - Links point directly to the original GitHub release; no binary is re-hosted here.
 - `icons.json` stores the icons in the manager's format: it uses itsPLK's mirror icon when available, otherwise an image from the repo or the owner avatar.
+- If a project's repository is deleted, renamed or has no published releases, it is skipped with a warning in the workflow log and the rest of the source keeps updating. A missing/renamed asset in an existing release still fails the build so it gets fixed.
 - Only `.elf` and `.bin` files are accepted (the limit of the manager's custom-source parser). Releases that only publish `.zip`, `.exfat`, `.ffpfsc`, etc. cannot be included; if a project switches to one of those formats, the build fails as a warning.
 
 ## Adding or removing payloads

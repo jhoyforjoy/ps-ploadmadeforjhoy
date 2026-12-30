@@ -24,14 +24,6 @@
     "description": "A homebrew enabler for PS4 and PS5 with various features built from the ground up thanks to open source projects."
   },
   {
-    "id": "kstuff-ng-fastrace",
-    "repo": "eymenhuda/kstuff-ng-fastrace",
-    "name": "kstuff-ng-fastrace",
-    "asset": "kstuff-ng-fastrace.elf",
-    "category": "Payload",
-    "description": "Faster PS5 FPKG patch installs (~51s -> ~20s) on firmware 14.00-14.42. Fork of Fenix46/kstuff-ng-14.23 with event-driven alias-L2 races and optimized A53 reads."
-  },
-  {
     "id": "elnino-autoloader",
     "repo": "eymenhuda/elnino-autoloader",
     "name": "ElNino Autoloader",
@@ -115,9 +107,9 @@
     "id": "kstuff-ng",
     "repo": "EchoStretch/kstuff-ng",
     "name": "kstuff-ng",
-    "asset": "kstuff.elf",
+    "asset": "kstuff-14xx.elf",
     "category": "Payload",
-    "description": "FPKG support, FSELF loading and integrated rest-mode handling for PS5 1.00 to 13.60."
+    "description": "FPKG support, FSELF loading and integrated rest-mode handling for PS5 1.00 to 14.42 (14.xx build; kstuff.elf is the 13.60-and-below build)."
   },
   {
     "id": "ps5upload",
