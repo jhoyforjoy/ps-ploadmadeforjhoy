@@ -40,6 +40,14 @@
     "description": "PS5 14.xx kstuff-ng (history from mja00/kstuff-ng feat/14.00-no-tf)"
   },
   {
+    "id": "kstuff-ng-p2k",
+    "repo": "Pharaoh2k/kstuff-ng-p2k",
+    "name": "kstuff-ng-p2k",
+    "asset": "kstuff-ng-p2k-*.elf",
+    "category": "Payload",
+    "description": "Unified kstuff.elf for PS5 firmware 1.00 to 14.42: upstream EchoStretch/kstuff-ng plus hardened DLC/encrypted-FPKG support, faster FPKG boot initialization, shutdown/Rest Mode lifecycle fixes and 14.xx stability/speed improvements."
+  },
+  {
     "id": "shadowmountplus-1423",
     "repo": "Fenix46/ShadowMountPlus-14.23",
     "name": "ShadowMountPlus 14.23",
